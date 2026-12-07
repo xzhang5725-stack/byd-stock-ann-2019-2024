@@ -1,0 +1,4 @@
+BYD v2 high-confidence filtering (2021-2026.12.4)
+Top-10% confidence accuracy: MLP 0.588, RF 0.579
+Backtest: v1 all 1.4899 (73 trades), v2 conf 1.5751 (18 trades), buyhold 0.9783
+Takeaway: filtering raises accuracy but cuts trade count sharply.

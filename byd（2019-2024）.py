@@ -87,8 +87,8 @@ print('The MAE of MLP is: %.4f' % mae)
 import matplotlib.pyplot as plt
 point = []
 for i in range(len(X_test)):
-    a = 1 + i
-    point.append(a)
+    a = 1 + i 
+    point.append(a) 
 plt.plot(point, MLPlr_y_predict, color='red', linestyle="-", label='Predicted values (MLP)')
 plt.plot(point, y_test, color='cyan', linestyle="-", label='Actual values')
 plt.xlabel('Test Data Points')

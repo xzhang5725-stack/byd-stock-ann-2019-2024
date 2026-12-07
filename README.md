@@ -1,19 +1,60 @@
-# BYD Stock Analysis (2019-2024)
+# BYD Stock Return Prediction · ANN
 
-Based on Artificial Neural Network (ANN) for stock return prediction.
+基于人工神经网络（MLPRegressor）的比亚迪（002594.SZ）股票收益预测。
 
-## Files
+本仓库包含**两期数据**的训练结果，使用**同一套代码逻辑**：仅替换 CSV 数据文件、
+并将原代码中按固定样本数写死的切片改为按数据量动态计算，即可直接在新数据上复现建模流程。
+这验证了该代码可随数据更新继续使用的复用价值。
 
-- `byd（2019-2024）.docx` - Research report (personal info removed)
-- `byd（2019-2024）.csv` - Stock price data (2019-2024), 1449 records, UTF-8
-- `byd（2019-2024）.py` - ANN prediction code extracted from Jupyter Notebook
-
-## Usage
+## 依赖
 
 ```bash
 pip install numpy pandas scikit-learn matplotlib
-python byd（2019-2024）.py
 ```
 
-The script reads the CSV file, computes multi-window returns and EMA features,
-splits train/test sets, trains an MLPRegressor, and plots predictions.
+## 文件
+
+### 第一期：2019-2024
+
+| 文件 | 说明 |
+|------|------|
+| `byd（2019-2024）.csv` | 股价数据，1449 条交易日记录（2019-01-02 ~ 2024-12-20），UTF-8 |
+| `byd（2019-2024）.py` | ANN 预测代码（Jupyter Notebook 提取整理） |
+| `byd（2019-2024）.docx` | 研究报告（已去除个人封面信息） |
+
+### 第二期：2021-2026.12.4
+
+| 文件 | 说明 |
+|------|------|
+| `byd（2021-2026.12.4）.csv` | 股价数据，1435 条交易日记录（2021-01-04 ~ 2026-12-04），UTF-8 |
+| `byd（2021-2026.12.4）.py` | 同一套 ANN 代码，切片按数据量动态计算 |
+
+数据为真实交易数据：2019-2024 段来自原始报告数据，2024-12-23 至 2026-12-04 段来自
+东方财富行情接口；全部 1435 条收盘价已与腾讯财经不复权日线交叉校验，零误差吻合。
+
+## 运行
+
+在对应数据所在目录执行：
+
+```bash
+python byd（2019-2024）.py          # 生成 ANN_stock.png
+python byd（2021-2026.12.4）.py     # 生成 ANN_stock_2021_2026.png
+```
+
+两脚本流程一致：读取收盘价 → 计算多周期收益率 RDP 与指数移动平均 EMA 特征 →
+划分训练/测试集 → 训练 MLPRegressor → 输出预测对比图。
+
+---
+
+## 展示：同一套代码，两期数据结果并排对比
+
+| | 2019-2024 期 | 2021-2026.12.4 期 |
+|:--:|:--:|:--:|
+| **样本数 N** | 1449 | 1435 |
+| **训练 / 测试** | 1285 / 143 | 1272 / 142 |
+| **MSE** | 2.1649 | 2.5726 |
+| **MAE** | 1.1395 | 1.1358 |
+| **预测结果图** | ![2019-2024](ANN_stock.png) | ![2021-2026](ANN_stock_2021_2026.png) |
+
+两图红色为 MLP 预测值、青色为实际值。数据区间更新后，代码无需改动算法结构即可产出同类结果，
+体现了模型流程对数据变化的适应能力。

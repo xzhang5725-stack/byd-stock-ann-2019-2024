@@ -1,0 +1,11 @@
+BYD v3 external-feature experiment (2021-2026.12.4)
+External features: SSE index, NEV index 399976, excess return vs market/NEV,
+northbound turnover (DEAL_AMT) as activity proxy.
+NOTE: daily northbound NET inflow was discontinued after 2024-08-19 by exchanges.
+
+仅内部特征(7) MLP: full=0.5474 top10%=0.6228
+仅内部特征(7) 随机森林: full=0.5439 top10%=0.6579
+内部+外部(14) MLP: full=0.5140 top10%=0.5877
+内部+外部(14) 随机森林: full=0.5342 top10%=0.6316
+
+Best top10% accuracy: 0.6579 (('仅内部特征(7)', '随机森林'))
